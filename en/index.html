@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Partner — Andrey Zenin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #181818;
+  --text: #d4d4d4;
+  --text-dim: #777;
+  --text-bright: #ffffff;
+  --accent: #c8ff00;
+  --accent-dim: #a8d600;
+  --border: #1a1a1a;
+  --border-light: #2a2a2a;
+  --red: #ff4444;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text-bright);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text-bright); }
+.nav-cta {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--accent-dim); }
+
+/* LANG SWITCHER */
+.lang-switcher {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 16px;
+}
+.lang-switcher a {
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.lang-switcher a:hover { color: var(--text-bright); }
+.lang-switcher .is-active {
+  color: var(--text-bright);
+}
+.lang-sep { color: var(--border-light); }
+
+/* DIVIDER */
+.divider {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.divider hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* SECTION */
+.section { padding: 120px 0; }
+.section-sm { padding: 80px 0; }
+.section-alt { background: #0d0d0d; }
+
+/* HEADINGS — SCROLL STOPPERS */
+.sec-header {
+  margin-bottom: 56px;
+}
+.sec-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+.sec-title {
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 900;
+  color: var(--text-bright);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  max-width: 900px;
+}
+.sec-title em {
+  color: var(--accent);
+  font-style: normal;
+}
+.sec-subtitle {
+  font-size: 20px;
+  color: var(--text-dim);
+  max-width: 640px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.sec-desc {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 640px;
+  line-height: 1.75;
+}
+
+/* SCROLL REVEAL */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal-delay="1"] { transition-delay: 0.1s; }
+[data-reveal-delay="2"] { transition-delay: 0.2s; }
+[data-reveal-delay="3"] { transition-delay: 0.3s; }
+
+/* BUTTONS */
+.btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 36px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.25s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); box-shadow: 0 8px 32px rgba(200,255,0,0.15); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--text-dim); background: var(--bg-card); }
+
+/* ==================== HERO ==================== */
+.hero {
+  padding-top: 140px;
+  padding-bottom: 100px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  color: var(--text-bright);
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-photo {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==================== OFFER BLOCK ==================== */
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.offer-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.offer-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.offer-item.is-open { border-color: var(--border-light); }
+.offer-item-header {
+  padding: 20px 28px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-bright);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+  transition: background 0.2s;
+}
+.offer-item-header:hover { background: var(--bg-card-hover); }
+.offer-item-header span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.offer-item-header span::before {
+  content: '+';
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.offer-item-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.offer-item-toggle::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-dim);
+  border-bottom: 2px solid var(--text-dim);
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform 0.3s;
+}
+.offer-item.is-open .offer-item-toggle { border-color: var(--accent); }
+.offer-item.is-open .offer-item-toggle::after {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+.offer-item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.offer-item.is-open .offer-item-body {
+  max-height: 800px;
+}
+.offer-item-content {
+  padding: 0 28px 28px;
+  border-top: 1px solid var(--border);
+}
+.offer-item-desc {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-top: 20px;
+  margin-bottom: 16px;
+}
+.offer-item-case {
+  background: var(--bg-card-hover);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.offer-item-case p {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.offer-item-case .case-math {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 8px;
+  letter-spacing: -0.3px;
+}
+.offer-item-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.offer-item-images.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.offer-item-images .case-img {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.offer-item-images .case-img:hover { transform: scale(1.02); }
+.offer-item-images .case-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.offer-main {
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  position: sticky;
+  top: 100px;
+}
+.offer-highlight {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.offer-desc {
+  font-size: 17px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ==================== VIDEO PLAYER ==================== */
+.video-player {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+.video-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 2;
+}
+.video-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.play-btn {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+.play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.4);
+}
+.play-btn:active { transform: scale(0.95); }
+.play-btn::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  border-style: solid;
+  border-width: 18px 0 18px 32px;
+  border-color: transparent transparent transparent #0a0a0a;
+}
+.mute-indicator {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #ccc;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.3s ease;
+}
+.mute-indicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.mute-indicator svg {
+  width: 16px;
+  height: 16px;
+  fill: #ccc;
+}
+.video-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 3;
+  cursor: pointer;
+  transition: height 0.2s ease;
+}
+.video-player:hover .video-progress {
+  height: 6px;
+}
+.video-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #fff;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.1s linear;
+}
+
+/* ==================== BIO ==================== */
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.bio-text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.bio-text strong { color: var(--text-bright); font-weight: 700; }
+.bio-geo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.bio-geo-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  width: 100%;
+  margin-bottom: 4px;
+}
+.bio-geo-item {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 6px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+}
+.bio-proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.bio-proof-img {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  aspect-ratio: 4/3;
+  transition: transform 0.3s;
+}
+.bio-proof-img:hover { transform: scale(1.03); }
+.bio-proof-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bio-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat-card-lg {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: border-color 0.3s;
+}
+.stat-card-lg:hover { border-color: var(--border-light); }
+.stat-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.stat-desc {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ==================== SITUATIONS — TABS ==================== */
+.sit-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.sit-tab {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 18px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s;
+  user-select: none;
+}
+.sit-tab:hover { background: var(--bg-card-hover); }
+.sit-tab.is-active {
+  background: var(--bg-card);
+  border-color: var(--border-light);
+  position: relative;
+  z-index: 2;
+}
+.sit-tab.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--bg-card);
+}
+.sit-tab-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  transition: color 0.3s;
+}
+.sit-tab.is-active .sit-tab-title { color: var(--accent); }
+.sit-tab-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.sit-panels {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.sit-panel { display: none; }
+.sit-panel.is-active {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+}
+.sit-panel-img {
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.sit-panel-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sit-panel-content {
+  padding: 40px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sit-panel-question {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  color: var(--text-bright);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.sit-panel-pain {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  padding-left: 16px;
+  border-left: 3px solid #ff4444;
+  margin-bottom: 14px;
+}
+.sit-panel-text {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.sit-result-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(200, 255, 0, 0.05);
+  border: 1px solid rgba(200, 255, 0, 0.1);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+.sit-result-line-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 900;
+  color: #000;
+}
+.sit-result-line-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.sit-result-line-text strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+.sit-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.25s;
+  align-self: flex-start;
+}
+.sit-panel-cta:hover { background: var(--accent-dim); }
+
+/* ==================== MISTAKES TIMELINE ==================== */
+.tl-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+.timeline {
+  position: relative;
+  padding-left: 48px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-light);
+}
+.tl-item {
+  position: relative;
+  padding-bottom: 48px;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -48px;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--red);
+  background: var(--bg);
+  z-index: 1;
+}
+.tl-item.is-solution::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.tl-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.tl-item.is-solution .tl-label { color: var(--accent); }
+.tl-title {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  color: var(--text-bright);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.tl-hook {
+  font-size: 15px;
+  color: var(--text);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.tl-text {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+.tl-verdict {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(255, 68, 68, 0.08);
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+.tl-solution-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(200, 255, 0, 0.15);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+}
+.tl-solution-desc {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.tl-solution-desc strong { color: var(--accent); font-weight: 700; }
+.solution-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.solution-cta:hover { background: var(--accent-dim); }
+.tl-counter {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.counter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  transition: all 0.4s;
+}
+.counter-card.is-active {
+  border-color: var(--red);
+  background: rgba(255, 68, 68, 0.04);
+}
+.counter-card.is-solution.is-active {
+  border-color: var(--accent);
+  background: rgba(200, 255, 0, 0.04);
+  box-shadow: 0 0 24px rgba(200, 255, 0, 0.12);
+}
+.counter-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.counter-card.is-active .counter-label { color: var(--red); }
+.counter-card.is-solution .counter-label { color: var(--text-dim); }
+.counter-card.is-solution.is-active .counter-label { color: var(--accent); }
+.counter-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text-dim);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  transition: color 0.4s;
+}
+.counter-card.is-active .counter-value { color: var(--red); }
+.counter-card.is-solution.is-active .counter-value { color: var(--accent); }
+.counter-detail {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+.counter-total {
+  background: var(--bg-card);
+  border: 2px solid var(--red);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-top: 4px;
+  transition: all 0.4s;
+}
+.counter-total .counter-label { color: var(--red); }
+.counter-total .counter-value {
+  font-size: 36px;
+  color: var(--red);
+}
+
+/* ==================== MATH ==================== */
+.math-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  max-width: 800px;
+}
+.math-block p {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 16px;
+}
+.math-block p:last-child { margin-bottom: 0; }
+.math-block strong { color: var(--text-bright); font-weight: 700; }
+.math-items { margin: 24px 0; }
+.math-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.math-item:last-child { border-bottom: none; }
+.math-item-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.math-item-desc { color: var(--text-dim); font-size: 15px; line-height: 1.6; }
+.math-punchline {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-bright);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ==================== CASES ==================== */
+.case-category {
+  margin-top: 56px;
+}
+.case-category:first-child { margin-top: 0; }
+.case-cat-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.case-cat-desc {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  line-height: 1.75;
+  max-width: 700px;
+  font-size: 16px;
+}
+.case-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--accent);
+  transition: border-color 0.3s;
+}
+.case-card:hover { border-color: var(--border-light); border-left-color: var(--accent); }
+.case-card p {
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+.case-math {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 12px;
+  letter-spacing: -0.5px;
+}
+.honest-block {
+  background: transparent;
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-top: 20px;
+}
+.honest-block p {
+  color: var(--text-dim);
+  line-height: 1.75;
+  font-size: 15px;
+}
+.honest-block strong { color: var(--text); }
+
+/* Case images gallery */
+.case-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+.case-images.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.case-img {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.case-img:hover { transform: scale(1.02); }
+.case-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==================== FORMATS ==================== */
+.formats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.format-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.format-top {
+  padding: 36px 36px 28px;
+  border-bottom: 1px solid var(--border-light);
+}
+.format-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--accent); margin-bottom: 12px;
+}
+.format-title {
+  font-size: 28px; font-weight: 800;
+  color: var(--text-bright); letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+.format-situation {
+  font-size: 16px; color: var(--text);
+  line-height: 1.7; font-style: italic;
+}
+.format-middle {
+  padding: 28px 36px;
+  flex: 1;
+}
+.format-how-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-dim); margin-bottom: 18px;
+}
+.format-steps {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.format-steps li {
+  font-size: 15px; color: var(--text);
+  padding-left: 28px; position: relative;
+  line-height: 1.55;
+}
+.format-steps li::before {
+  content: attr(data-num);
+  position: absolute; left: 0;
+  font-weight: 800; color: var(--accent); font-size: 14px;
+}
+.format-result {
+  margin: 24px 36px 0;
+  padding: 16px 20px;
+  background: rgba(200, 255, 0, 0.05);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+.format-result-text {
+  font-size: 15px; font-weight: 700;
+  color: var(--accent); line-height: 1.5;
+}
+.format-bottom {
+  padding: 20px 36px 28px;
+  margin-top: auto;
+}
+.format-safety {
+  font-size: 14px; color: var(--text-dim);
+  line-height: 1.6;
+}
+.format-safety strong {
+  color: var(--text); font-weight: 600;
+}
+.formats-quote {
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 24px 32px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  font-style: italic;
+}
+
+/* ==================== PUSH ==================== */
+.push-block {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.push-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--text-bright);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+.push-title em { color: var(--accent); font-style: normal; }
+.push-text {
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+.push-sub-link {
+  display: block;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.push-sub-link:hover { color: var(--text); }
+
+.push-inertia {
+  font-size: 17px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 40px;
+}
+
+/* ==================== FAQ (ACCORDION) ==================== */
+.faq-list { max-width: 760px; }
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+}
+.faq-q {
+  padding: 24px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-bright);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.faq-q::after {
+  content: '+';
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.faq-item.is-open .faq-q::after {
+  content: '\2212';
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.faq-a-inner {
+  padding-bottom: 24px;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.75;
+}
+
+/* ==================== FINAL CTA ==================== */
+.final-cta {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 72px 48px;
+  text-align: center;
+}
+.final-cta h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 800;
+  color: var(--text-bright);
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.2;
+}
+.final-cta p {
+  color: var(--text-dim);
+  font-size: 17px;
+  margin-bottom: 40px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+.final-cta .btn-row { justify-content: center; }
+
+/* ==================== FOOTER ==================== */
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--text); }
+.footer-legal {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: right;
+}
+.footer-legal a { color: var(--text-dim); transition: color 0.2s; }
+.footer-legal a:hover { color: var(--text); }
+
+/* ==================== IMAGE LIGHTBOX ==================== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  padding: 40px;
+}
+.lightbox.active { display: flex; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-photo { max-width: 360px; }
+  .bio-grid { grid-template-columns: 1fr; }
+  .bio-right { grid-template-columns: 1fr 1fr; }
+  .tl-layout { grid-template-columns: 1fr; }
+  .tl-counter { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hero { padding-top: 100px; min-height: auto; padding-bottom: 60px; }
+  .hero h1 { font-size: 32px; letter-spacing: -1px; }
+  .hero-sub { font-size: 16px; }
+  .hero-photo { max-width: 280px; }
+  .section { padding: 64px 0; }
+  .section-sm { padding: 56px 0; }
+  .container { padding: 0 20px; }
+  .sit-tabs { grid-template-columns: 1fr 1fr; }
+  .sit-tab { padding: 14px 12px; }
+  .sit-panel.is-active { grid-template-columns: 1fr; min-height: auto; }
+  .sit-panel-img { border-right: none; border-bottom: 1px solid var(--border); }
+  .sit-panel-img img { height: 220px; }
+  .sit-panel-content { padding: 28px; }
+  .timeline { padding-left: 36px; }
+  .tl-item::before { left: -36px; width: 20px; height: 20px; }
+  .timeline::before { left: 9px; }
+  .offer-grid { grid-template-columns: 1fr; }
+  .offer-main { padding: 32px 24px; position: static; }
+  .offer-item-images { grid-template-columns: 1fr; }
+  .offer-item-images.cols-3 { grid-template-columns: 1fr; }
+  .formats-grid { grid-template-columns: 1fr; }
+  .bio-grid { grid-template-columns: 1fr; }
+  .bio-right { grid-template-columns: 1fr; }
+  .bio-proof { grid-template-columns: 1fr 1fr 1fr; }
+  .math-block { padding: 28px; }
+  .formats-grid { grid-template-columns: 1fr; }
+  .format-top, .format-middle { padding-left: 24px; padding-right: 24px; }
+  .format-result { margin-left: 24px; margin-right: 24px; }
+  .format-bottom { padding-left: 24px; padding-right: 24px; }
+  .final-cta { padding: 40px 24px; }
+  .case-images { grid-template-columns: 1fr; }
+  .case-images.cols-3 { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; }
+  .footer-legal { text-align: left; }
+  .sec-title { font-size: 28px; letter-spacing: -1px; }
+  .sec-subtitle { font-size: 17px; }
+  .sec-header { margin-bottom: 40px; }
+  .section { padding: 80px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Andrey Zenin</a>
+    <div class="nav-links">
+      <a href="#offer">What I do</a>
+      <a href="#formats">Work formats</a>
+      <a href="#about">About me</a>
+    </div>
+    <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="nav-cta" target="_blank">Get terms</a>
+    <div class="lang-switcher">
+      <a href="/">RU</a>
+      <span class="lang-sep">|</span>
+      <span class="is-active">EN</span>
+      <span class="lang-sep">|</span>
+      <a href="/es/">ES</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>Business dies when the owner is stuck <em>in operations</em></h1>
+        <p class="hero-sub">
+          You're pulling sales, marketing, and management all by yourself.<br>
+          Revenue is flat. No room to grow. There are 24 hours in a day.<br>
+          <strong>Sound familiar?</strong>
+        </p>
+        <div class="btn-row">
+          <a href="#offer" class="btn-secondary">What to do about it &darr;</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../images/CleanShot%202026-03-01%20at%2022.23.05%402x.webp" alt="Andrey Zenin" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- OFFER -->
+<section class="section section-alt" id="offer">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <h2 class="sec-title">I take over <em>your entire sales system</em></h2>
+    </div>
+    <div class="offer-grid" data-reveal data-reveal-delay="1">
+      <div class="offer-accordion">
+
+        <div class="offer-item">
+          <div class="offer-item-header" onclick="toggleOffer(this)">
+            <span>Offer and positioning</span>
+            <div class="offer-item-toggle"></div>
+          </div>
+          <div class="offer-item-body">
+            <div class="offer-item-content">
+              <p class="offer-item-desc">I build your offer: what you sell, to whom, and why they'll choose you. A proposal that makes the client understand why they should pay exactly you.</p>
+              <div class="offer-item-case">
+                <p>B2B services, revenue ~$13K/mo, clients only through referrals. Built the offer, created a presentation, launched targeted ads. Within 2 months — revenue &times;2.</p>
+                <div class="case-math">Budget — less than $2K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-item-header" onclick="toggleOffer(this)">
+            <span>Packaging and proof</span>
+            <div class="offer-item-toggle"></div>
+          </div>
+          <div class="offer-item-body">
+            <div class="offer-item-content">
+              <p class="offer-item-desc">Presentation, case studies, testimonials — everything that turns "interesting" into "where do I pay?" No case studies — I'll build them from scratch. Done it dozens of times.</p>
+              <div class="offer-item-case">
+                <p>Packaged project's social media for sales. Click-to-next-step conversion: was 17% &rarr; became 43%. Sales grew 2.3&times;. Same traffic.</p>
+              </div>
+              <div class="offer-item-images">
+                <div class="case-img"><img src="../images/_3_1.png.webp" alt="Packaging results" loading="lazy"></div>
+                <div class="case-img"><img src="../images/_4_1.webp" alt="Content and packaging" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-item-header" onclick="toggleOffer(this)">
+            <span>Funnels and landing pages</span>
+            <div class="offer-item-toggle"></div>
+          </div>
+          <div class="offer-item-body">
+            <div class="offer-item-content">
+              <p class="offer-item-desc">A system from first touch to payment. High-converting landing pages that sell without a personal brand or followers.</p>
+              <div class="offer-item-case">
+                <p>197 sales at $1,700+ ticket in 60 days. No personal brand, no followers. Just a landing page and traffic.</p>
+                <div class="case-math">197 &times; $1,700 = $330K in two months. From zero.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-item-header" onclick="toggleOffer(this)">
+            <span>Traffic and leads</span>
+            <div class="offer-item-toggle"></div>
+          </div>
+          <div class="offer-item-body">
+            <div class="offer-item-content">
+              <p class="offer-item-desc">I launch advertising. Create lead magnets. Build acquisition funnels.</p>
+              <div class="offer-item-case">
+                <p>Lead magnet &rarr; 62,132 leads at $3 each. Sales — $1.4M.</p>
+                <div class="case-math">Invested X — returned 8X</div>
+              </div>
+              <div class="offer-item-case">
+                <p>Paid customer development: 43 people paid $3,000 each. Before launch. No funnel, no content, no warm-up.</p>
+                <div class="case-math">43 &times; $3,000 = $130K before launch</div>
+              </div>
+              <div class="offer-item-images">
+                <div class="case-img"><img src="../images/_7_1.png.webp" alt="Payment screenshots" loading="lazy"></div>
+                <div class="case-img"><img src="../images/_8_1.webp" alt="Sales" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-item-header" onclick="toggleOffer(this)">
+            <span>Sales team</span>
+            <div class="offer-item-toggle"></div>
+          </div>
+          <div class="offer-item-body">
+            <div class="offer-item-content">
+              <p class="offer-item-desc">I build a turnkey sales department: hiring, scripts, training, management. I assemble a marketing team.</p>
+              <div class="offer-item-case">
+                <p>Built a team: 4 senior managers, head of sales, 5 qualifiers, an assistant. In one project, 1,000 leads per day became the norm.</p>
+                <div class="case-math">Revenue — $27K per manager</div>
+              </div>
+              <div class="offer-item-images">
+                <div class="case-img"><img src="../images/_15_1.png.webp" alt="Analytics and results" loading="lazy"></div>
+                <div class="case-img"><img src="../images/_10_1.png.webp" alt="Hiring system" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="offer-main">
+        <div class="offer-highlight">I work for a percentage of profit</div>
+        <p class="offer-desc">No fixed fee. I earn only when you earn. It's against my interest to do a bad job.</p>
+        <div class="btn-row" style="margin-top: 32px;">
+          <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="btn-primary" target="_blank">Get work terms &rarr;</a>
+          <a href="https://t.me/+cri_qbDHXnM3ODZi" class="btn-secondary" target="_blank">Subscribe to Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VIDEO -->
+<section class="section-sm">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <p class="sec-subtitle">60 seconds — who I am, what I do, why reach out.</p>
+    </div>
+    <div class="video-player" id="videoPlayer" data-reveal>
+      <video id="video" muted playsinline preload="metadata">
+        <source src="../video/en.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay" id="overlay">
+        <button class="play-btn" aria-label="Play with sound"></button>
+      </div>
+      <div class="mute-indicator" id="muteIndicator">
+        <svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8.18v1.7l2.4 2.4c.06-.27.1-.55.1-.83zm2 0c0 .94-.2 1.82-.54 2.64l1.14 1.14A8.46 8.46 0 0 0 20.5 12c0-4.28-3-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zm-9-8L7 6.5H3v7h4l5 5V4zm-2 5.17v5.66l-2.58-2.58H5v-3.5h1.92L9.5 7.17zM12 4l-1.41 1.41 6.18 6.18L12 4z"/></svg>
+        Muted
+      </div>
+      <div class="video-progress" id="progress">
+        <div class="video-progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BIO -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <div class="sec-label">About me</div>
+      <h2 class="sec-title">Built and sold 3 businesses.<br><em>Now I build yours</em></h2>
+    </div>
+
+    <div class="bio-grid" data-reveal>
+      <div class="bio-left">
+        <p class="bio-text">I join a project and handle the full cycle: offer, packaging, funnel, traffic, sales team. 15 years, ~700 deals, 100+ own projects and 400+ for clients.</p>
+        <div class="bio-geo">
+          <span class="bio-geo-label">Markets:</span>
+          <span class="bio-geo-item">Russia</span>
+          <span class="bio-geo-item">Europe</span>
+          <span class="bio-geo-item">USA</span>
+          <span class="bio-geo-item">Indonesia</span>
+          <span class="bio-geo-item">Spain</span>
+        </div>
+        <div class="bio-proof">
+          <div class="bio-proof-img case-img"><img src="../images/Frame_1_15_1.png.webp" alt="Analytics and results" loading="lazy"></div>
+          <div class="bio-proof-img case-img"><img src="../images/_11_1.png.webp" alt="Projects and courses" loading="lazy"></div>
+          <div class="bio-proof-img case-img"><img src="../images/CleanShot_2024-11-05.png.webp" alt="Project management" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="bio-right">
+        <div class="stat-card stat-card-lg">
+          <div class="stat-num">$1.6M</div>
+          <div class="stat-desc">3 online schools — built and sold<br>($0.5M + $0.5M + $0.6M)</div>
+        </div>
+        <div class="stat-card stat-card-lg">
+          <div class="stat-num">$1.2M+/mo</div>
+          <div class="stat-desc">MarketGuru.io &mdash; scaled revenue</div>
+        </div>
+        <div class="stat-card stat-card-lg">
+          <div class="stat-num">$5M+</div>
+          <div class="stat-desc">Business sale deals</div>
+        </div>
+        <div class="stat-card stat-card-lg">
+          <div class="stat-num">2,000+</div>
+          <div class="stat-desc">Course sales at $1,700+ ticket</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SITUATIONS -->
+<section class="section" id="what">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <h2 class="sec-title">80% of business owners get stuck <em>in one of these traps</em></h2>
+    </div>
+
+    <div data-reveal data-reveal-delay="1">
+      <div class="sit-tabs">
+        <div class="sit-tab is-active" onclick="showSituation(0)">
+          <div class="sit-tab-title">No sales</div>
+          <div class="sit-tab-hint">Product ready</div>
+        </div>
+        <div class="sit-tab" onclick="showSituation(1)">
+          <div class="sit-tab-title">No profit</div>
+          <div class="sit-tab-hint">Marketing exists</div>
+        </div>
+        <div class="sit-tab" onclick="showSituation(2)">
+          <div class="sit-tab-title">All on you</div>
+          <div class="sit-tab-hint">Sales exist</div>
+        </div>
+        <div class="sit-tab" onclick="showSituation(3)">
+          <div class="sit-tab-title">No growth</div>
+          <div class="sit-tab-hint">Revenue exists</div>
+        </div>
+      </div>
+
+      <div class="sit-panels">
+        <div class="sit-panel is-active">
+          <div class="sit-panel-img">
+            <img src="../images/sit-no-sales-en.webp" alt="Product ready — no sales">
+          </div>
+          <div class="sit-panel-content">
+            <div class="sit-panel-question">Product is ready. Zero clients.</div>
+            <div class="sit-panel-pain">Every month — a loss. Ads, content, a salesperson — no idea what will work.</div>
+            <div class="sit-panel-text">Previous attempts didn't pay off. Scary to spend more. But without investment — nothing changes.</div>
+            <div class="sit-result-line">
+              <div class="sit-result-line-check">&#10003;</div>
+              <div class="sit-result-line-text">Similar project: built the offer, launched ads &rarr; <strong>revenue &times;2 in 2 months</strong></div>
+            </div>
+            <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="sit-panel-cta" target="_blank">That's me &rarr;</a>
+          </div>
+        </div>
+
+        <div class="sit-panel">
+          <div class="sit-panel-img">
+            <img src="../images/sit-no-profit-en.webp" alt="Money going to ads">
+          </div>
+          <div class="sit-panel-content">
+            <div class="sit-panel-question">$5K into ads. $3K back.</div>
+            <div class="sit-panel-pain">Leads are coming — but not converting to money. Contractors shrug.</div>
+            <div class="sit-panel-text">Acquisition costs rise. Profit stalls or drops. The problem isn't advertising — it's deeper.</div>
+            <div class="sit-result-line">
+              <div class="sit-result-line-check">&#10003;</div>
+              <div class="sit-result-line-text">Similar project: rebuilt the funnel &rarr; <strong>62,132 leads at $3, $1.4M in sales</strong></div>
+            </div>
+            <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="sit-panel-cta" target="_blank">That's me &rarr;</a>
+          </div>
+        </div>
+
+        <div class="sit-panel">
+          <div class="sit-panel-img">
+            <img src="../images/sit-no-vacation-en.webp" alt="Owner is the bottleneck">
+          </div>
+          <div class="sit-panel-content">
+            <div class="sit-panel-question">You haven't been on vacation in two years.</div>
+            <div class="sit-panel-pain">Every client — through you. Every deal — your phone call. Can't even get sick.</div>
+            <div class="sit-panel-text">Revenue exists, but there's no room to grow — 24 hours in a day. The business depends on you, and that's its biggest problem.</div>
+            <div class="sit-result-line">
+              <div class="sit-result-line-check">&#10003;</div>
+              <div class="sit-result-line-text">Similar project: built a sales team &rarr; <strong>$27K revenue per manager</strong></div>
+            </div>
+            <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="sit-panel-cta" target="_blank">That's me &rarr;</a>
+          </div>
+        </div>
+
+        <div class="sit-panel">
+          <div class="sit-panel-img">
+            <img src="../images/sit-no-growth-en.webp" alt="Growth ceiling">
+          </div>
+          <div class="sit-panel-content">
+            <div class="sit-panel-question">You hire — do their job. Fire — back to doing it yourself.</div>
+            <div class="sit-panel-pain">The marketer does something unclear. The salesperson doesn't sell. Ceiling.</div>
+            <div class="sit-panel-text">Money comes in, but there's no room to grow. Without a proper team and processes — you are the ceiling of your business.</div>
+            <div class="sit-result-line">
+              <div class="sit-result-line-check">&#10003;</div>
+              <div class="sit-result-line-text">Similar project: took over marketing and sales &rarr; <strong>growth from $13K to $27K/mo</strong></div>
+            </div>
+            <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="sit-panel-cta" target="_blank">That's me &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MISTAKES TIMELINE -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <h2 class="sec-title">Three ways to <em>waste your money</em></h2>
+    </div>
+
+    <div class="tl-layout" data-reveal data-reveal-delay="1">
+      <div class="timeline" id="timeline">
+        <div class="tl-item" data-step="0">
+          <div class="tl-label">Mistake 1</div>
+          <div class="tl-title">Advertising</div>
+          <div class="tl-hook">Hire an agency. Pay for setup. Wait for leads.</div>
+          <div class="tl-text">Leads will come. They won't convert to money. Because the problem isn't traffic — the problem is there's nobody to sell and nothing to show. The agency pushes buttons. Nobody's responsible for results.</div>
+          <div class="tl-verdict">Budget burned, blame "the market"</div>
+        </div>
+
+        <div class="tl-item" data-step="1">
+          <div class="tl-label">Mistake 2</div>
+          <div class="tl-title">Employees</div>
+          <div class="tl-hook">Hire a marketer. Or a salesperson. Or both.</div>
+          <div class="tl-text">The marketer will "manage social media" and "test hypotheses." The salesperson will sit in the CRM waiting for warm leads. Three months later — salaries paid, no results. Fire them — do it yourself. Again.</div>
+          <div class="tl-verdict">Minus $5–8K and half a year</div>
+        </div>
+
+        <div class="tl-item" data-step="2">
+          <div class="tl-label">Mistake 3</div>
+          <div class="tl-title">Training</div>
+          <div class="tl-hook">Take a course. Figure it out yourself. Implement.</div>
+          <div class="tl-text">Courses give knowledge. Not time. You learn how to do things right — and keep doing things the old way, because there are 24 hours in a day and the business won't wait. Knowledge without implementation is an expensive diary.</div>
+          <div class="tl-verdict">Know everything, do nothing new</div>
+        </div>
+
+        <div class="tl-item is-solution" data-step="3">
+          <div class="tl-label">Solution</div>
+          <div class="tl-title">Hand over the entire system</div>
+          <div class="tl-solution-card">
+            <div class="tl-solution-desc">One person takes over marketing and sales — from offer to money in the bank. Works <strong>for a percentage of results</strong>. No results — no payment.</div>
+            <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="solution-cta" target="_blank">Get terms &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-counter" id="counter">
+        <div class="counter-card is-active" id="c0">
+          <div class="counter-label">Advertising</div>
+          <div class="counter-value">&minus;$3,300</div>
+          <div class="counter-detail">budget + setup + time</div>
+        </div>
+        <div class="counter-card" id="c1">
+          <div class="counter-label">Employees</div>
+          <div class="counter-value">&minus;$6,700</div>
+          <div class="counter-detail">salaries for 3 months</div>
+        </div>
+        <div class="counter-card" id="c2">
+          <div class="counter-label">Training</div>
+          <div class="counter-value">&minus;$2,500</div>
+          <div class="counter-detail">courses + wasted time</div>
+        </div>
+        <div class="counter-total">
+          <div class="counter-label">Total lost</div>
+          <div class="counter-value">&minus;$12,500</div>
+          <div class="counter-detail">and 6–12 months</div>
+        </div>
+        <div class="counter-card is-solution" id="c3">
+          <div class="counter-label">Or</div>
+          <div class="counter-value">Pay for results</div>
+          <div class="counter-detail">No results — no payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FORMATS -->
+<section class="section" id="formats">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <h2 class="sec-title">The first step costs a few hundred dollars, <em>not thousands</em></h2>
+      <p class="sec-subtitle">You don't need to solve everything at once. Start with what you need now.</p>
+    </div>
+    <div class="formats-grid" data-reveal data-reveal-delay="1">
+      <div class="format-card">
+        <div class="format-top">
+          <div class="format-label">Format 1</div>
+          <div class="format-title">Step-by-step work</div>
+          <div class="format-situation">You have a product, but clients come only through referrals. You've tried ads, hired people, but results didn't stick. No idea what to fix first.</div>
+        </div>
+        <div class="format-middle">
+          <div class="format-how-label">How it works</div>
+          <ul class="format-steps">
+            <li data-num="1.">We figure out what's slowing you down — offer, packaging, funnel</li>
+            <li data-num="2.">Fix in order, starting with what brings money fastest</li>
+            <li data-num="3.">Launch first sales</li>
+            <li data-num="4.">Grow from earned revenue</li>
+          </ul>
+          <div class="format-result">
+            <div class="format-result-text">First sales — within the first 2–4 weeks</div>
+          </div>
+        </div>
+        <div class="format-bottom">
+          <div class="format-safety"><strong>Pay per stage.</strong> Doesn't fit — stop. The first stage costs a few hundred dollars and often pays for itself from the first sales.</div>
+        </div>
+      </div>
+
+      <div class="format-card">
+        <div class="format-top">
+          <div class="format-label">Format 2</div>
+          <div class="format-title">Partnership</div>
+          <div class="format-situation">The business earns, but growth is bottlenecked by you. You're selling, managing, and firefighting. You need someone to take over sales entirely.</div>
+        </div>
+        <div class="format-middle">
+          <div class="format-how-label">How it works</div>
+          <ul class="format-steps">
+            <li data-num="—">I take over marketing and sales — from acquisition to payment</li>
+            <li data-num="—">I build a system that works without your involvement</li>
+            <li data-num="—">I earn a percentage — only when you earn</li>
+          </ul>
+          <div class="format-result">
+            <div class="format-result-text">Revenue growth without increasing your workload</div>
+          </div>
+        </div>
+        <div class="format-bottom">
+          <div class="format-safety"><strong>No sales — no payment.</strong> No fixed fees. It's in my interest to do well.</div>
+        </div>
+      </div>
+    </div>
+    <div class="formats-quote">
+      90% start with step-by-step work. Within 3–6 months the business grows into a partnership.
+    </div>
+    <div class="btn-row">
+      <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="btn-primary" target="_blank">Get work terms &rarr;</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="sec-header" data-reveal>
+      <h2 class="sec-title">Questions <em>asked most often</em></h2>
+    </div>
+    <div class="faq-list" data-reveal data-reveal-delay="1">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">I have a small project. Are you interested?</div>
+        <div class="faq-a"><div class="faq-a-inner">Size doesn't matter — what matters is readiness to act and invest. Step-by-step work starts at a few hundred dollars, not thousands. If you have a product and are ready to pay for the first stage — let's discuss. I don't work for free "for a future percentage" — that's not a partnership, that's one-sided risk.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I come with just an idea?</div>
+        <div class="faq-a"><div class="faq-a-inner">If you have expertise and know who to sell to — yes. Just an idea without domain experience — I'll tell you it's too early. It's against my interest to take on a project where I can't deliver results.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What niches do you work with?</div>
+        <div class="faq-a"><div class="faq-a-inner">Any business with high tickets and long sales cycles. B2B services, IT, industrial equipment, real estate, investment projects, franchises — examples, not limitations. I don't work with retail, mass low-ticket, or e-commerce without revenue.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What will be required from me?</div>
+        <div class="faq-a"><div class="faq-a-inner">Knowledge of your product and availability for questions. Marketing, packaging, funnel, sales — that's my job.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL PUSH -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="push-block" data-reveal>
+      <h2 class="push-title">Advertising costs hundreds of thousands.<br>Finding out if I can help is <em>free</em></h2>
+      <p class="push-text">You already know what mistakes look like. There's no mistake here: I'll ask questions, analyze your situation, and give an honest answer. Not a fit — you've lost nothing.</p>
+      <p class="push-inertia">You've read this far — the question is ripe. Tomorrow will be the same day, but without an answer.</p>
+      <a href="https://wa.me/79260126481?text=Hello%2C%20Andrey%21%20I%27ve%20looked%20at%20the%20website%20and%20would%20like%20to%20discuss%20my%20project%20and%20learn%20about%20the%20terms." class="btn-primary" target="_blank">Get work terms &rarr;</a>
+      <a href="https://t.me/+cri_qbDHXnM3ODZi" class="push-sub-link" target="_blank">Subscribe to Telegram &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@zeninandrey" target="_blank">YouTube</a>
+        <a href="https://t.me/+cri_qbDHXnM3ODZi" target="_blank">Telegram</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      IE Zenin Andrey Dmitrievich<br>
+      TIN: 771676304550 &middot; OGRNIP: 318774600388121<br>
+      Working remotely with projects worldwide<br>
+      mail@andreyzenin.ru &middot; <a href="privacy.html" target="_blank">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+// Lightbox
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+document.querySelectorAll('.case-img').forEach(function(el) {
+  el.addEventListener('click', function() {
+    var src = this.querySelector('img').src;
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// Video player
+(function() {
+  var vid = document.getElementById('video');
+  var ovl = document.getElementById('overlay');
+  var muteInd = document.getElementById('muteIndicator');
+  var prog = document.getElementById('progress');
+  var progBar = document.getElementById('progressBar');
+  var vPlayer = document.getElementById('videoPlayer');
+  var activated = false;
+
+  var vidObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        vid.play().catch(function() {});
+      } else {
+        vid.pause();
+        if (activated && vid.currentTime > 0) {
+          activated = false;
+          vid.muted = true;
+          ovl.classList.remove('hidden');
+          muteInd.classList.remove('hidden');
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+
+  vidObserver.observe(vPlayer);
+
+  ovl.addEventListener('click', function() {
+    activated = true;
+    vid.currentTime = 0;
+    vid.muted = false;
+    vid.play();
+    ovl.classList.add('hidden');
+    muteInd.classList.add('hidden');
+  });
+
+  vid.addEventListener('click', function() {
+    if (!activated) return;
+    if (vid.paused) { vid.play(); } else { vid.pause(); }
+  });
+
+  vid.addEventListener('timeupdate', function() {
+    if (vid.duration) {
+      progBar.style.width = (vid.currentTime / vid.duration) * 100 + '%';
+    }
+  });
+
+  prog.addEventListener('click', function(e) {
+    var rect = prog.getBoundingClientRect();
+    vid.currentTime = ((e.clientX - rect.left) / rect.width) * vid.duration;
+  });
+
+  vid.addEventListener('ended', function() {
+    activated = false;
+    vid.muted = true;
+    ovl.classList.remove('hidden');
+    muteInd.classList.remove('hidden');
+  });
+})();
+
+// Offer accordion
+function toggleOffer(header) {
+  var item = header.parentElement;
+  var wasOpen = item.classList.contains('is-open');
+
+  // Close all items
+  document.querySelectorAll('.offer-item.is-open').forEach(function(el) {
+    el.classList.remove('is-open');
+  });
+
+  // Open clicked item (if it wasn't already open)
+  if (!wasOpen) {
+    item.classList.add('is-open');
+  }
+}
+
+// Mistakes timeline counter
+var tlObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var step = parseInt(entry.target.getAttribute('data-step'));
+      document.querySelectorAll('.counter-card').forEach(function(c, i) {
+        c.classList.toggle('is-active', i === step);
+      });
+      var total = document.querySelector('.counter-total');
+      if (total) {
+        if (step === 3) {
+          total.style.opacity = '0.3';
+          total.style.borderColor = 'var(--border)';
+        } else {
+          total.style.opacity = '1';
+          total.style.borderColor = 'var(--red)';
+        }
+      }
+    }
+  });
+}, { threshold: 0.5, rootMargin: '-100px 0px -100px 0px' });
+
+document.querySelectorAll('.tl-item').forEach(function(el) {
+  tlObserver.observe(el);
+});
+
+// Situations tabs
+function showSituation(index) {
+  document.querySelectorAll('.sit-tab').forEach(function(t, i) {
+    t.classList.toggle('is-active', i === index);
+  });
+  document.querySelectorAll('.sit-panel').forEach(function(p, i) {
+    p.classList.toggle('is-active', i === index);
+  });
+}
+
+
+// FAQ accordion
+function toggleFaq(el) {
+  var item = el.parentElement;
+  var answer = item.querySelector('.faq-a');
+  var inner = answer.querySelector('.faq-a-inner');
+  if (item.classList.contains('is-open')) {
+    item.classList.remove('is-open');
+    answer.style.maxHeight = '0';
+  } else {
+    document.querySelectorAll('.faq-item.is-open').forEach(function(open) {
+      open.classList.remove('is-open');
+      open.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    item.classList.add('is-open');
+    answer.style.maxHeight = inner.scrollHeight + 'px';
+  }
+}
+// Scroll reveal
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach(function(el) {
+  revealObserver.observe(el);
+});
+</script>
+
+</body>
+</html>
